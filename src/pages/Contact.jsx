@@ -16,6 +16,7 @@ import { RiMapPinLine, RiTimeLine } from 'react-icons/ri';
 export default function Contact() {
   const [contactForm] = Form.useForm();
   const [country, setCountry] = useState('Nigeria');
+  const GOOGLE_MAP = import.meta.env.VITE_GOOGLE_MAP
 
   const handleSubmit = (values) => {
     console.log('Form values:', values);
@@ -62,7 +63,7 @@ export default function Contact() {
           <aside className="flex-1 space-y-4">
             <h3 className='text-xl md:text-2xl text-primary font-semibold'>Our office</h3>
             <div className="relative h-40 md:h-60 rounded-md bg-backdrop overflow-hidden">
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4342.91935780689!2d7.08603126704127!3d8.946090724819864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e87fdeb0cdf9b%3A0x37d8e12eb8ef08df!2sTOZY%20HOTEL%20ABUJA!5e0!3m2!1sen!2sng!4v1756383954727!5m2!1sen!2sng" width="100%" height="100%"  allowFullScreen="" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
+              <iframe src={GOOGLE_MAP} width="100%" height="100%" allowFullScreen="" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
             </div>
             <div className="flex gap-4">
               <figure className="h-8 w-8 md:h-9 md:w-9 bg-backdrop rounded-full grid place-items-center text-base md:text-lg text-secondary">
